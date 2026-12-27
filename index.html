@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2563eb">
+<title>ניהול זמן נכון | השליטה בידיים שלך</title>
+<style>
+:root{--blue:#2563eb;--teal:#0f9d91;--ink:#172033;--muted:#64748b;--bg:#f3f6fb;--card:#fff;--line:#e2e8f0;--red:#dc5454;--gold:#d99a19}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:linear-gradient(125deg,#1d4ed8,#0f9d91);color:white;padding:34px 18px}
+.wrap{max-width:1100px;margin:auto;padding:0 18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(1.8rem,5vw,3rem);margin:0 0 8px}header p{margin:0;color:#eaf4ff}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+nav a{color:white;text-decoration:none;border:1px solid #ffffff70;padding:8px 12px;border-radius:30px;font-size:.9rem}
+main{padding:24px 0 50px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 20px #0f172a08;margin-bottom:18px}
+.card h2{font-size:1.25rem;margin:0 0 12px;color:#1e40af}.muted{color:var(--muted);font-size:.93rem}
+label{display:block;font-weight:600;margin:10px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:white;color:var(--ink)}
+button,.button{border:0;border-radius:10px;padding:11px 15px;background:var(--blue);color:white;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.button:hover{filter:brightness(.94)}button.secondary{background:#e8efff;color:#1d4ed8}button.teal{background:var(--teal)}button.danger{background:var(--red)}button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.status{padding:10px 12px;background:#f1f5f9;border-radius:10px;margin:10px 0;font-size:.92rem}
+.status.ok{background:#e7f8ef;color:#166534}.status.warn{background:#fff7e6;color:#8a5800}
+.taskrow,.eventrow,.blockrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.taskrow:last-child,.eventrow:last-child,.blockrow:last-child{border-bottom:0}
+.taskrow span,.eventrow span,.blockrow span{overflow-wrap:anywhere}
+.matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.quad{padding:14px;border-radius:12px;min-height:115px;background:#f8fafc;border:1px solid var(--line)}
+.quad h3{font-size:1rem;margin:0 0 8px}.quad:nth-child(1){border-right:4px solid var(--red)}.quad:nth-child(2){border-right:4px solid var(--blue)}.quad:nth-child(3){border-right:4px solid var(--gold)}.quad:nth-child(4){border-right:4px solid #94a3b8}
+.timer{text-align:center;font-size:clamp(3rem,12vw,5rem);font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums}
+.small{font-size:.85rem;color:var(--muted)}.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);padding:20px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.card{padding:16px}.wrap{padding:0 12px}header{padding:26px 12px}.matrix{gap:8px}.quad{padding:10px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top"><div><h1>⏰ ניהול זמן נכון</h1><p>מתכננים חכם, לומדים ברוגע ומפנים זמן למה שחשוב.</p></div><div>✨ היום שלך, בדרך שלך</div></div>
+  <nav><a href="#tasks">המשימות שלי</a><a href="#matrix">תעדוף</a><a href="#timer">טיימר</a><a href="#ai">תכנון AI</a><a href="#calendar">יומן</a></nav>
+ </div>
+</header>
+<main class="wrap">
+ <section class="card">
+  <h2>👋 מתחילים בתכנון</h2>
+  <label for="userType">מה מתאים לך?</label>
+  <select id="userType"><option>תלמיד יסודי</option><option>תלמיד חטיבת ביניים</option><option>תלמיד תיכון</option><option>סטודנט</option><option>בוגר</option></select>
+  <p class="muted">אפשר לשנות את הבחירה בכל זמן. הבחירה נשמרת במכשיר הזה.</p>
+ </section>
+
+ <div class="grid">
+  <section class="card" id="tasks">
+   <h2>📋 המשימות שלי</h2>
+   <label for="taskName">שם המשימה</label><input id="taskName" placeholder="למשל: ללמוד למבחן במדעים">
+   <label for="taskDue">מועד יעד (לא חובה)</label><input id="taskDue" type="date">
+   <div class="actions"><button onclick="addTask()">הוספת משימה</button><button class="secondary" onclick="clearTasks()">ניקוי משימות שהושלמו</button></div>
+   <div id="taskList" class="status">עדיין אין משימות. אפשר להוסיף את הראשונה.</div>
+  </section>
+  <section class="card" id="matrix">
+   <h2>🧠 מטריצת אייזנהאואר</h2><p class="muted">בחרו משימה, וסווגו לפי חשיבות ודחיפות.</p>
+   <label for="matrixTask">משימה לסיווג</label><select id="matrixTask"><option value="">בחרו משימה</option></select>
+   <div class="actions"><button onclick="classify('now')">דחוף וחשוב</button><button class="secondary" onclick="classify('plan')">חשוב, לא דחוף</button><button class="secondary" onclick="classify('delegate')">דחוף, פחות חשוב</button><button class="danger" onclick="classify('later')">לא דחוף ולא חשוב</button></div>
+   <div class="matrix">
+    <div class="quad"><h3>🔥 לעשות עכשיו</h3><div id="q-now"></div></div>
+    <div class="quad"><h3>📅 לתכנן</h3><div id="q-plan"></div></div>
+    <div class="quad"><h3>🤝 לבקש עזרה / לקצר</h3><div id="q-delegate"></div></div>
+    <div class="quad"><h3>🧹 לשקול לוותר</h3><div id="q-later"></div></div>
+   </div>
+  </section>
+ </div>
+
+ <div class="grid">
+  <section class="card" id="timer">
+   <h2>🍅 טיימר פומודורו</h2><p class="muted">מחזור לימוד של 25 דקות והפסקה של 5 דקות.</p>
+   <div class="timer" id="timerDisplay">25:00</div><div class="muted" id="timerMode">זמן לימוד</div>
+   <div class="actions" style="justify-content:center"><button onclick="startTimer()">התחלה</button><button class="secondary" onclick="pauseTimer()">השהיה</button><button class="secondary" onclick="resetTimer()">איפוס</button></div>
+  </section>
+  <section class="card" id="ai">
+   <h2>🤖 מתכנן לימודים בעזרת AI</h2><p class="muted">ה-AI יחלק את המשימות לבלוקים עם הפסקות. אפשר לבדוק את התוכנית לפני שמוסיפים ליומן.</p>
+   <label for="fromTime">מתחילים ללמוד בשעה</label><input id="fromTime" type="time" value="16:00">
+   <label for="toTime">מסיימים בשעה</label><input id="toTime" type="time" value="20:30">
+   <label for="planDate">תאריך התוכנית</label><input id="planDate" type="date">
+   <div class="actions"><button class="teal" onclick="makePlan()">יצירת תוכנית עם AI</button></div>
+   <div id="aiStatus" class="status">כדי להשתמש ב-AI, צריך להגדיר מפתח API בקובץ .env בשרת.</div>
+   <div id="planPreview"></div>
+   <div class="actions"><button id="addPlanBtn" class="hidden" onclick="addPlanToCalendar()">הוספת כל הבלוקים ליומן Google</button></div>
+  </section>
+ </div>
+
+ <section class="card" id="calendar">
+  <h2>📅 היומן שלי</h2>
+  <p class="muted">האתר מתחבר ל-Google Calendar. אם חשבון Google מסונכרן ב-Samsung Calendar, האירועים יופיעו גם באפליקציית Samsung.</p>
+  <div id="calendarStatus" class="status">בודק את מצב החיבור...</div>
+  <div class="actions"><a class="button" id="connectGoogle" href="/auth/google">חיבור Google Calendar</a><button class="secondary" onclick="loadEvents()">רענון אירועים</button><button class="secondary" onclick="disconnectGoogle()">ניתוק</button></div>
+  <div id="eventList" class="status">התחברו כדי לראות אירועים בשבועיים הקרובים.</div>
+  <h3>הוספת אירוע ידנית</h3>
+  <label for="eventTitle">שם האירוע</label><input id="eventTitle" placeholder="למשל: שיעורי בית">
+  <div class="grid"><div><label for="eventStart">התחלה</label><input id="eventStart" type="datetime-local"></div><div><label for="eventEnd">סיום</label><input id="eventEnd" type="datetime-local"></div></div>
+  <div class="actions"><button onclick="addManualEvent()">הוספת אירוע ליומן</button></div>
+ </section>
+</main>
+<footer>ניהול זמן נכון • האתר שומר משימות בדפדפן ומסנכרן אירועים דרך Google Calendar.</footer>
+<script>
+let tasks = JSON.parse(localStorage.getItem("tm_tasks") || "[]");
+let planBlocks = [];
+let seconds = 25 * 60, timerId = null, isBreak = false;
+
+function saveTasks(){localStorage.setItem("tm_tasks",JSON.stringify(tasks));renderTasks();}
+function addTask(){
+ const input=document.getElementById("taskName"), name=input.value.trim();
+ if(!name){alert("כתבו את שם המשימה קודם.");return;}
+ tasks.push({id:Date.now()+Math.random(),name,due:document.getElementById("taskDue").value,done:false,group:""});
+ input.value="";saveTasks();
+}
+function finishTask(id){tasks=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);saveTasks();}
+function removeTask(id){tasks=tasks.filter(t=>t.id!==id);saveTasks();}
+function clearTasks(){tasks=tasks.filter(t=>!t.done);saveTasks();}
+function renderTasks(){
+ const list=document.getElementById("taskList"), select=document.getElementById("matrixTask");
+ const active=tasks.filter(t=>!t.done);
+ list.innerHTML=tasks.length?tasks.map(t=>`<div class="taskrow"><span>${escapeHtml(t.name)} ${t.due?`<small>(${t.due})</small>`:""}</span><span><button class="secondary" onclick="finishTask(${t.id})">${t.done?"החזרה":"הושלם"}</button> <button class="danger" onclick="removeTask(${t.id})">×</button></span></div>`).join(""):"עדיין אין משימות. אפשר להוסיף את הראשונה.";
+ select.innerHTML='<option value="">בחרו משימה</option>'+active.map(t=>`<option value="${t.id}">${escapeHtml(t.name)}</option>`).join("");
+ ["now","plan","delegate","later"].forEach(k=>document.getElementById("q-"+k).innerHTML=tasks.filter(t=>t.group===k&&!t.done).map(t=>`<div>${escapeHtml(t.name)}</div>`).join("")||'<span class="small">אין משימות</span>');
+}
+function classify(group){const id=Number(document.getElementById("matrixTask").value);if(!id){alert("בחרו משימה.");return;}tasks=tasks.map(t=>t.id===id?{...t,group}:t);saveTasks();}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+function showTimer(){const m=String(Math.floor(seconds/60)).padStart(2,"0"),s=String(seconds%60).padStart(2,"0");document.getElementById("timerDisplay").textContent=`${m}:${s}`;document.getElementById("timerMode").textContent=isBreak?"זמן הפסקה":"זמן לימוד";}
+function startTimer(){if(timerId)return;timerId=setInterval(()=>{seconds--;showTimer();if(seconds<=0){clearInterval(timerId);timerId=null;isBreak=!isBreak;seconds=(isBreak?5:25)*60;showTimer();alert(isBreak?"כל הכבוד! זמן להפסקה קצרה.":"ההפסקה הסתיימה. אפשר לחזור ללמוד.");}},1000);}
+function pauseTimer(){clearInterval(timerId);timerId=null;}
+function resetTimer(){pauseTimer();isBreak=false;seconds=25*60;showTimer();}
+
+async function api(url,options={}){const r=await fetch(url,{...options,headers:{"Content-Type":"application/json",...(options.headers||{})}});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||"אירעה שגיאה");return data;}
+async function refreshStatus(){
+ try{const s=await api("/api/status");const el=document.getElementById("calendarStatus");
+  el.className="status "+(s.googleConnected?"ok":"warn");
+  el.textContent=s.googleConnected?"Google Calendar מחובר!":s.googleConfigured?"Google Calendar מוכן לחיבור. לחצו על הכפתור.":"צריך להגדיר Google OAuth בקובץ .env.";
+  document.getElementById("connectGoogle").classList.toggle("hidden",s.googleConnected);
+  if(s.aiConfigured)document.getElementById("aiStatus").textContent="ה-AI מוכן. הוסיפו משימות ולחצו על יצירת תוכנית.";
+  if(s.googleConnected)loadEvents();
+ }catch(e){document.getElementById("calendarStatus").textContent="לא ניתן להתחבר לשרת. ודאו שהפעלתם npm start.";}
+}
+async function loadEvents(){
+ const el=document.getElementById("eventList");
+ try{const events=await api("/api/events");el.innerHTML=events.length?events.map(e=>`<div class="eventrow"><span><b>${escapeHtml(e.title)}</b><br><small>${new Date(e.start).toLocaleString("he-IL")}</small></span><button class="danger" onclick="deleteEvent('${encodeURIComponent(e.id)}')">מחיקה</button></div>`).join(""):"אין אירועים בשבועיים הקרובים.";}
+ catch(e){el.textContent=e.message;}
+}
+async function addManualEvent(){
+ try{await api("/api/events",{method:"POST",body:JSON.stringify({title:document.getElementById("eventTitle").value,start:document.getElementById("eventStart").value,end:document.getElementById("eventEnd").value})});alert("האירוע נוסף ליומן!");loadEvents();}
+ catch(e){alert(e.message);}
+}
+async function deleteEvent(id){if(!confirm("למחוק את האירוע מהיומן?"))return;try{await api("/api/events/"+decodeURIComponent(id),{method:"DELETE"});loadEvents();}catch(e){alert(e.message);}}
+async function disconnectGoogle(){try{await api("/auth/logout",{method:"POST"});location.reload();}catch(e){alert(e.message);}}
+
+async function makePlan(){
+ const active=tasks.filter(t=>!t.done);
+ if(!active.length){alert("הוסיפו קודם משימות.");return;}
+ const status=document.getElementById("aiStatus");status.textContent="מכין תוכנית לימודים...";
+ try{
+  const date=document.getElementById("planDate").value||new Date().toISOString().slice(0,10);
+  const result=await api("/api/ai/plan",{method:"POST",body:JSON.stringify({tasks:active.map(t=>({name:t.name,due:t.due})),availableFrom:document.getElementById("fromTime").value,availableTo:document.getElementById("toTime").value,date})});
+  planBlocks=result.blocks||[];status.textContent=result.note||"התוכנית מוכנה. בדקו את הבלוקים לפני הוספה ליומן.";
+  document.getElementById("planPreview").innerHTML=planBlocks.map((b,i)=>`<div class="blockrow"><span><b>${escapeHtml(b.title)}</b><br><small>${new Date(b.start).toLocaleString("he-IL")} – ${new Date(b.end).toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"})}</small></span></div>`).join("");
+  document.getElementById("addPlanBtn").classList.toggle("hidden",!planBlocks.length);
+ }catch(e){status.textContent=e.message;}
+}
+async function addPlanToCalendar(){
+ try{for(const b of planBlocks){await api("/api/events",{method:"POST",body:JSON.stringify({title:b.title,start:b.start,end:b.end,description:b.description||"נוצר בעזרת מתכנן הלימודים"})});}
+ alert("כל הבלוקים נוספו ליומן Google.");loadEvents();document.getElementById("addPlanBtn").classList.add("hidden");
+ }catch(e){alert("חלק מהבלוקים אולי נוספו. "+e.message);loadEvents();}
+}
+document.getElementById("userType").value=localStorage.getItem("tm_userType")||"תלמיד חטיבת ביניים";
+document.getElementById("userType").addEventListener("change",e=>localStorage.setItem("tm_userType",e.target.value));
+document.getElementById("planDate").value=new Date().toISOString().slice(0,10);
+renderTasks();showTimer();refreshStatus();
+</script>
+</body>
+</html>
