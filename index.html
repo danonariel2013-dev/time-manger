@@ -51,27 +51,112 @@ footer{text-align:center;color:var(--muted);padding:20px}
  </section>
 
  <div class="grid">
+  <div class="grid">
   <section class="card" id="tasks">
+    <h2>📋 המשימות שלי</h2>
+    <div id="taskList" class="status">
+      עדיין אין משימות. אפשר להוסיף את הראשונה.
+    </div>
+    <div class="actions">
+      <button class="secondary" onclick="clearTasks()">
+        ניקוי משימות שהושלמו
+      </button>
+    </div>
+  </section>
+
+  <section class="card" id="matrix">
+    <h2>🧠 מטריצת אייזנהאואר</h2>
+    <p class="muted">הוסיפו משימה וסווגו אותה לפי חשיבות ודחיפות.</p>
+
+    <label for="taskName">שם המשימה</label>
+    <input id="taskName" placeholder="למשל: ללמוד למבחן במדעים">
+
+    <label for="taskDue">מועד יעד (לא חובה)</label>
+    <input id="taskDue" type="date">
+
+    <div class="actions">
+      <button onclick="addTask()">הוספת משימה</button>
+    </div>
+
+    <h3>משימות שעדיין לא סווגו</h3>
+    <div id="uncategorizedTasks"></div>
+
+    <div class="matrix">
+      <div class="quad">
+        <h3>🔥 לעשות עכשיו</h3>
+        <div id="q-now"></div>
+      </div>
+      <div class="quad">
+        <h3>📅 לתכנן</h3>
+        <div id="q-plan"></div>
+      </div>
+      <div class="quad">
+        <h3>🤝 לבקש עזרה / לקצר</h3>
+        <div id="q-delegate"></div>
+      </div>
+      <div class="quad">
+        <h3>🧹 לשקול לוותר</h3>
+        <div id="q-later"></div>
+      </div>
+    </div>
+  </section>
+  </div>
    <h2>📋 המשימות שלי</h2>
    <label for="taskName">שם המשימה</label><input id="taskName" placeholder="למשל: ללמוד למבחן במדעים">
    <label for="taskDue">מועד יעד (לא חובה)</label><input id="taskDue" type="date">
    <div class="actions"><button onclick="addTask()">הוספת משימה</button><button class="secondary" onclick="clearTasks()">ניקוי משימות שהושלמו</button></div>
    <div id="taskList" class="status">עדיין אין משימות. אפשר להוסיף את הראשונה.</div>
+  </section>">
+  <div class="grid">
+  <section class="card" id="tasks">
+    <h2>📋 המשימות שלי</h2>
+    <div id="taskList" class="status">
+      עדיין אין משימות. אפשר להוסיף את הראשונה.
+    </div>
+    <div class="actions">
+      <button class="secondary" onclick="clearTasks()">
+        ניקוי משימות שהושלמו
+      </button>
+    </div>
   </section>
-  <section class="card" id="matrix">
-   <h2>🧠 מטריצת אייזנהאואר</h2><p class="muted">בחרו משימה, וסווגו לפי חשיבות ודחיפות.</p>
-   <label for="matrixTask">משימה לסיווג</label><select id="matrixTask"><option value="">בחרו משימה</option></select>
-   <div class="actions"><button onclick="classify('now')">דחוף וחשוב</button><button class="secondary" onclick="classify('plan')">חשוב, לא דחוף</button><button class="secondary" onclick="classify('delegate')">דחוף, פחות חשוב</button><button class="danger" onclick="classify('later')">לא דחוף ולא חשוב</button></div>
-   <div class="matrix">
-    <div class="quad"><h3>🔥 לעשות עכשיו</h3><div id="q-now"></div></div>
-    <div class="quad"><h3>📅 לתכנן</h3><div id="q-plan"></div></div>
-    <div class="quad"><h3>🤝 לבקש עזרה / לקצר</h3><div id="q-delegate"></div></div>
-    <div class="quad"><h3>🧹 לשקול לוותר</h3><div id="q-later"></div></div>
-   </div>
-  </section>
- </div>
 
- <div class="grid">
+  <section class="card" id="matrix">
+    <h2>🧠 מטריצת אייזנהאואר</h2>
+    <p class="muted">הוסיפו משימה וסווגו אותה לפי חשיבות ודחיפות.</p>
+
+    <label for="taskName">שם המשימה</label>
+    <input id="taskName" placeholder="למשל: ללמוד למבחן במדעים">
+
+    <label for="taskDue">מועד יעד (לא חובה)</label>
+    <input id="taskDue" type="date">
+
+    <div class="actions">
+      <button onclick="addTask()">הוספת משימה</button>
+    </div>
+
+    <h3>משימות שעדיין לא סווגו</h3>
+    <div id="uncategorizedTasks"></div>
+
+    <div class="matrix">
+      <div class="quad">
+        <h3>🔥 לעשות עכשיו</h3>
+        <div id="q-now"></div>
+      </div>
+      <div class="quad">
+        <h3>📅 לתכנן</h3>
+        <div id="q-plan"></div>
+      </div>
+      <div class="quad">
+        <h3>🤝 לבקש עזרה / לקצר</h3>
+        <div id="q-delegate"></div>
+      </div>
+      <div class="quad">
+        <h3>🧹 לשקול לוותר</h3>
+        <div id="q-later"></div>
+      </div>
+    </div>
+  </section>
+  </div>
   <section class="card" id="timer">
    <h2>🍅 טיימר פומודורו</h2><p class="muted">מחזור לימוד של 25 דקות והפסקה של 5 דקות.</p>
    <div class="timer" id="timerDisplay">25:00</div><div class="muted" id="timerMode">זמן לימוד</div>
@@ -117,14 +202,51 @@ function addTask(){
 function finishTask(id){tasks=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);saveTasks();}
 function removeTask(id){tasks=tasks.filter(t=>t.id!==id);saveTasks();}
 function clearTasks(){tasks=tasks.filter(t=>!t.done);saveTasks();}
-function renderTasks(){
- const list=document.getElementById("taskList"), select=document.getElementById("matrixTask");
- const active=tasks.filter(t=>!t.done);
- list.innerHTML=tasks.length?tasks.map(t=>`<div class="taskrow"><span>${escapeHtml(t.name)} ${t.due?`<small>(${t.due})</small>`:""}</span><span><button class="secondary" onclick="finishTask(${t.id})">${t.done?"החזרה":"הושלם"}</button> <button class="danger" onclick="removeTask(${t.id})">×</button></span></div>`).join(""):"עדיין אין משימות. אפשר להוסיף את הראשונה.";
- select.innerHTML='<option value="">בחרו משימה</option>'+active.map(t=>`<option value="${t.id}">${escapeHtml(t.name)}</option>`).join("");
- ["now","plan","delegate","later"].forEach(k=>document.getElementById("q-"+k).innerHTML=tasks.filter(t=>t.group===k&&!t.done).map(t=>`<div>${escapeHtml(t.name)}</div>`).join("")||'<span class="small">אין משימות</span>');
+ function renderTasks(){
+  const list = document.getElementById("taskList");
+  const uncategorized = document.getElementById("uncategorizedTasks");
+
+  list.innerHTML = tasks.length
+    ? tasks.map(t => `
+      <div class="taskrow">
+        <span>${escapeHtml(t.name)} ${t.due ? `<small>(${t.due})</small>` : ""}</span>
+        <span>
+          <button class="secondary" onclick="finishTask(${t.id})">${t.done ? "החזרה" : "הושלם"}</button>
+          <button class="danger" onclick="removeTask(${t.id})">×</button>
+        </span>
+      </div>
+    `).join("")
+    : "עדיין אין משימות.";
+
+  const active = tasks.filter(t => !t.done);
+  const pending = active.filter(t => !t.group);
+
+  uncategorized.innerHTML = pending.length
+    ? pending.map(t => `
+      <div class="card" style="padding:12px;margin-top:10px">
+        <b>${escapeHtml(t.name)}</b>
+        <div class="actions">
+          <button onclick="classify(${t.id},'now')">🔥 עכשיו</button>
+          <button class="secondary" onclick="classify(${t.id},'plan')">📅 לתכנן</button>
+          <button class="secondary" onclick="classify(${t.id},'delegate')">🤝 לקצר</button>
+          <button class="danger" onclick="classify(${t.id},'later')">🧹 לוותר</button>
+        </div>
+      </div>
+    `).join("")
+    : '<span class="small">כל המשימות סווגו!</span>';
+
+  ["now","plan","delegate","later"].forEach(k => {
+    document.getElementById("q-"+k).innerHTML =
+      active.filter(t => t.group === k)
+      .map(t => `<div>${escapeHtml(t.name)}</div>`)
+      .join("") || '<span class="small">אין משימות</span>';
+  });
 }
-function classify(group){const id=Number(document.getElementById("matrixTask").value);if(!id){alert("בחרו משימה.");return;}tasks=tasks.map(t=>t.id===id?{...t,group}:t);saveTasks();}
+
+function classify(id, group){
+  tasks = tasks.map(t => t.id === id ? {...t, group} : t);
+  saveTasks();
+}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 
 function showTimer(){const m=String(Math.floor(seconds/60)).padStart(2,"0"),s=String(seconds%60).padStart(2,"0");document.getElementById("timerDisplay").textContent=`${m}:${s}`;document.getElementById("timerMode").textContent=isBreak?"זמן הפסקה":"זמן לימוד";}
