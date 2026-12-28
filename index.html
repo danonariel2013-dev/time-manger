@@ -18,235 +18,178 @@
  --red:#dc5454;
  --gold:#d99a19;
 }
-
-* { box-sizing:border-box; }
-
-body {
+*{box-sizing:border-box}
+body{
  margin:0;
  font-family:Arial,"Segoe UI",sans-serif;
  background:var(--bg);
  color:var(--ink);
  line-height:1.6;
 }
-
-header {
+header{
  background:linear-gradient(125deg,#1d4ed8,#0f9d91);
  color:white;
  padding:34px 18px;
 }
-
-.wrap {
+.wrap{
  width:100%;
  max-width:1250px;
  margin:auto;
  padding:0 20px;
 }
-
-.top {
+.top{
  display:flex;
  align-items:center;
  justify-content:space-between;
  gap:12px;
  flex-wrap:wrap;
 }
-
-h1 {
- font-size:clamp(1.8rem,5vw,3rem);
- margin:0 0 8px;
-}
-
-header p { margin:0;color:#eaf4ff; }
-
-nav {
- display:flex;
- gap:8px;
- flex-wrap:wrap;
- margin-top:22px;
-}
-
-nav a {
- color:white;
- text-decoration:none;
+h1{font-size:clamp(1.8rem,5vw,3rem);margin:0 0 8px}
+header p{margin:0;color:#eaf4ff}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+nav a{
+ color:white;text-decoration:none;
  border:1px solid #ffffff70;
- padding:8px 12px;
- border-radius:30px;
- font-size:.9rem;
+ padding:8px 12px;border-radius:30px;font-size:.9rem;
 }
-
-main { padding:24px 0 50px; }
-
-.grid {
+main{padding:24px 0 50px}
+.grid{
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
- gap:18px;
- align-items:start;
+ gap:18px;align-items:start;
 }
-
-.card {
+.card{
  background:var(--card);
  border:1px solid var(--line);
- border-radius:18px;
- padding:20px;
+ border-radius:18px;padding:20px;
  box-shadow:0 5px 20px #0f172a08;
- margin-bottom:18px;
- min-width:0;
+ margin-bottom:18px;min-width:0;
 }
-
-.card h2 {
- font-size:1.25rem;
- margin:0 0 12px;
- color:#1e40af;
+.card h2{font-size:1.25rem;margin:0 0 12px;color:#1e40af}
+.muted{color:var(--muted);font-size:.93rem}
+label{display:block;font-weight:600;margin:10px 0 5px}
+input,select,textarea{
+ width:100%;min-width:0;padding:12px;
+ border:1px solid #cbd5e1;border-radius:10px;
+ font:inherit;background:white;color:var(--ink);
 }
-
-.muted {
- color:var(--muted);
- font-size:.93rem;
-}
-
-label {
- display:block;
- font-weight:600;
- margin:10px 0 5px;
-}
-
-input,select,textarea {
- width:100%;
- min-width:0;
- padding:12px;
- border:1px solid #cbd5e1;
- border-radius:10px;
- font:inherit;
- background:white;
- color:var(--ink);
-}
-
-button,.button {
- border:0;
- border-radius:10px;
- padding:11px 15px;
- background:var(--blue);
- color:white;
- font:inherit;
- font-weight:700;
- cursor:pointer;
- text-decoration:none;
+button,.button{
+ border:0;border-radius:10px;padding:11px 15px;
+ background:var(--blue);color:white;font:inherit;
+ font-weight:700;cursor:pointer;text-decoration:none;
  display:inline-block;
 }
-
-button:hover,.button:hover { filter:brightness(.94); }
-
-button.secondary { background:#e8efff;color:#1d4ed8; }
-button.teal { background:var(--teal); }
-button.danger { background:var(--red); }
-button:disabled { opacity:.5;cursor:not-allowed; }
-
-.actions {
- display:flex;
- gap:8px;
- flex-wrap:wrap;
- margin-top:12px;
-}
-
-.status {
- padding:10px 12px;
- background:#f1f5f9;
- border-radius:10px;
- margin:10px 0;
- font-size:.92rem;
+button:hover,.button:hover{filter:brightness(.94)}
+button.secondary{background:#e8efff;color:#1d4ed8}
+button.teal{background:var(--teal)}
+button.danger{background:var(--red)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.status{
+ padding:10px 12px;background:#f1f5f9;
+ border-radius:10px;margin:10px 0;font-size:.92rem;
  overflow-wrap:anywhere;
 }
-
-.status.ok { background:#e7f8ef;color:#166534; }
-.status.warn { background:#fff7e6;color:#8a5800; }
-
-.taskrow,.eventrow,.blockrow {
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:10px;
- padding:10px 0;
- border-bottom:1px solid var(--line);
+.status.ok{background:#e7f8ef;color:#166534}
+.status.warn{background:#fff7e6;color:#8a5800}
+.taskrow,.eventrow,.blockrow{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;padding:10px 0;border-bottom:1px solid var(--line);
 }
-
-.taskrow:last-child,.eventrow:last-child,.blockrow:last-child {
- border-bottom:0;
+.taskrow:last-child,.eventrow:last-child,.blockrow:last-child{border:0}
+.taskrow span,.eventrow span,.blockrow span{
+ overflow-wrap:anywhere;min-width:0;
 }
-
-.taskrow span,.eventrow span,.blockrow span {
- overflow-wrap:anywhere;
- min-width:0;
+.matrix{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px;margin-top:14px;
 }
-
-.matrix {
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:10px;
- margin-top:14px;
+.quad{
+ padding:14px;border-radius:12px;min-height:115px;
+ background:#f8fafc;border:1px solid var(--line);min-width:0;
 }
-
-.quad {
- padding:14px;
- border-radius:12px;
- min-height:115px;
- background:#f8fafc;
- border:1px solid var(--line);
- min-width:0;
+.quad h3{font-size:1rem;margin:0 0 8px}
+.quad:nth-child(1){border-right:4px solid var(--red)}
+.quad:nth-child(2){border-right:4px solid var(--blue)}
+.quad:nth-child(3){border-right:4px solid var(--gold)}
+.quad:nth-child(4){border-right:4px solid #94a3b8}
+.timer{
+ text-align:center;font-size:clamp(3rem,12vw,5rem);
+ font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums;
 }
-
-.quad h3 { font-size:1rem;margin:0 0 8px; }
-.quad:nth-child(1) { border-right:4px solid var(--red); }
-.quad:nth-child(2) { border-right:4px solid var(--blue); }
-.quad:nth-child(3) { border-right:4px solid var(--gold); }
-.quad:nth-child(4) { border-right:4px solid #94a3b8; }
-
-.timer {
- text-align:center;
- font-size:clamp(3rem,12vw,5rem);
- font-weight:800;
- color:var(--teal);
- font-variant-numeric:tabular-nums;
+.small{font-size:.85rem;color:var(--muted)}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);padding:20px}
+.login-screen{
+ min-height:100vh;display:flex;align-items:center;
+ justify-content:center;padding:20px;
+ background:linear-gradient(125deg,#1d4ed8,#0f9d91);
 }
-
-.small { font-size:.85rem;color:var(--muted); }
-.hidden { display:none!important; }
-
-footer {
- text-align:center;
- color:var(--muted);
- padding:20px;
+.login-card{
+ background:white;width:100%;max-width:430px;
+ padding:35px;border-radius:22px;text-align:center;
+ box-shadow:0 10px 40px #0002;
 }
-
-/* התאמה למסכים בינוניים */
-@media(max-width:900px) {
- .wrap { padding:0 15px; }
- .card { padding:17px; }
+.login-card h1{color:#1e40af;font-size:2rem}
+.google-btn{
+ width:100%;background:white;color:#333;
+ border:1px solid #ddd;padding:13px;
+ display:flex;align-items:center;justify-content:center;
+ gap:12px;margin-top:20px;
 }
-
-/* התאמה לטלפונים */
-@media(max-width:700px) {
- .grid { grid-template-columns:1fr; }
- .card { padding:16px; }
- .wrap { padding:0 12px; }
- header { padding:26px 12px; }
- .matrix { gap:8px; }
- .quad { padding:10px; }
- nav a { font-size:.82rem;padding:7px 10px; }
- .taskrow,.eventrow,.blockrow {
-  align-items:flex-start;
-  flex-wrap:wrap;
- }
- .taskrow button { padding:8px 10px; }
+.google-icon{font-weight:900;font-size:20px;color:#4285f4}
+.account{
+ display:flex;align-items:center;gap:10px;flex-wrap:wrap;
 }
-
-/* מסכים צרים במיוחד */
-@media(max-width:380px) {
- .matrix { grid-template-columns:1fr; }
- .actions button { flex:1 1 auto; }
+.account img{width:36px;height:36px;border-radius:50%}
+.choice{
+ display:flex;align-items:center;gap:9px;
+ border:1px solid var(--line);padding:11px;
+ border-radius:10px;margin:8px 0;cursor:pointer;
+}
+.choice:has(input:checked){
+ border-color:var(--blue);background:#eff6ff;
+}
+.choice input{width:auto}
+@media(max-width:900px){
+ .wrap{padding:0 15px}.card{padding:17px}
+}
+@media(max-width:700px){
+ .grid{grid-template-columns:1fr}
+ .card{padding:16px}
+ .wrap{padding:0 12px}
+ header{padding:26px 12px}
+ .matrix{gap:8px}
+ .quad{padding:10px}
+ nav a{font-size:.82rem;padding:7px 10px}
+ .taskrow,.eventrow,.blockrow{align-items:flex-start;flex-wrap:wrap}
+}
+@media(max-width:380px){
+ .matrix{grid-template-columns:1fr}
+ .actions button{flex:1 1 auto}
 }
 </style>
 </head>
 
 <body>
+
+<!-- מסך כניסה -->
+<section id="loginScreen" class="login-screen">
+ <div class="login-card">
+  <h1>⏰ ניהול זמן נכון</h1>
+  <p class="muted">ברוכים הבאים! התחברו כדי לנהל את הזמן שלכם.</p>
+  <button class="google-btn" onclick="googleLogin()">
+   <span class="google-icon">G</span>
+   כניסה באמצעות Google
+  </button>
+  <div id="loginStatus" class="status">
+   יש להתחבר כדי להמשיך.
+  </div>
+ </div>
+</section>
+
+<!-- האתר -->
+<div id="app" class="hidden">
 
 <header>
  <div class="wrap">
@@ -255,9 +198,12 @@ footer {
     <h1>⏰ ניהול זמן נכון</h1>
     <p>מתכננים חכם, לומדים ברוגע ומפנים זמן למה שחשוב.</p>
    </div>
-   <div>✨ היום שלך, בדרך שלך</div>
+   <div class="account">
+    <span id="userName">שלום!</span>
+    <img id="userPhoto" class="hidden" alt="">
+    <button class="secondary" onclick="logout()">יציאה</button>
+   </div>
   </div>
-
   <nav>
    <a href="#tasks">המשימות שלי</a>
    <a href="#matrix">תעדוף</a>
@@ -280,16 +226,14 @@ footer {
    <option>סטודנט</option>
    <option>בוגר</option>
   </select>
-  <p class="muted">אפשר לשנות את הבחירה בכל זמן. הבחירה נשמרת במכשיר הזה.</p>
  </section>
 
- <!-- משימות ומטריצה -->
  <div class="grid">
 
   <section class="card" id="tasks">
    <h2>📋 המשימות שלי</h2>
    <div id="taskList" class="status">
-    עדיין אין משימות. אפשר להוסיף את הראשונה.
+    טוען משימות...
    </div>
    <div class="actions">
     <button class="secondary" onclick="clearTasks()">
@@ -300,7 +244,7 @@ footer {
 
   <section class="card" id="matrix">
    <h2>🧠 מטריצת אייזנהאואר</h2>
-   <p class="muted">הוסיפו משימה וסווגו אותה לפי חשיבות ודחיפות.</p>
+   <p class="muted">הוסיפו משימה ובחרו את רמת החשיבות והדחיפות שלה.</p>
 
    <label for="taskName">שם המשימה</label>
    <input id="taskName" placeholder="למשל: ללמוד למבחן במדעים">
@@ -308,28 +252,47 @@ footer {
    <label for="taskDue">מועד יעד (לא חובה)</label>
    <input id="taskDue" type="date">
 
+   <label>בחרו את סוג המשימה:</label>
+
+   <label class="choice">
+    <input type="radio" name="taskGroup" value="now" checked>
+    🔴 דחוף וחשוב
+   </label>
+
+   <label class="choice">
+    <input type="radio" name="taskGroup" value="plan">
+    🔵 חשוב ולא דחוף
+   </label>
+
+   <label class="choice">
+    <input type="radio" name="taskGroup" value="delegate">
+    🟡 דחוף ולא חשוב
+   </label>
+
+   <label class="choice">
+    <input type="radio" name="taskGroup" value="later">
+    🟢 לא דחוף ולא חשוב
+   </label>
+
    <div class="actions">
     <button onclick="addTask()">הוספת משימה</button>
    </div>
 
-   <h3>משימות שעדיין לא סווגו</h3>
-   <div id="uncategorizedTasks"></div>
-
    <div class="matrix">
     <div class="quad">
-     <h3>🔥 לעשות עכשיו</h3>
+     <h3>🔥 דחוף וחשוב</h3>
      <div id="q-now"></div>
     </div>
     <div class="quad">
-     <h3>📅 לתכנן</h3>
+     <h3>📅 חשוב ולא דחוף</h3>
      <div id="q-plan"></div>
     </div>
     <div class="quad">
-     <h3>🤝 לבקש עזרה / לקצר</h3>
+     <h3>🤝 דחוף ולא חשוב</h3>
      <div id="q-delegate"></div>
     </div>
     <div class="quad">
-     <h3>🧹 לשקול לוותר</h3>
+     <h3>🧹 לא דחוף ולא חשוב</h3>
      <div id="q-later"></div>
     </div>
    </div>
@@ -337,12 +300,11 @@ footer {
 
  </div>
 
- <!-- טיימר ו-AI -->
  <div class="grid">
 
   <section class="card" id="timer">
    <h2>🍅 טיימר פומודורו</h2>
-   <p class="muted">מחזור לימוד של 25 דקות והפסקה של 5 דקות.</p>
+   <p class="muted">25 דקות לימוד ו־5 דקות הפסקה.</p>
    <div class="timer" id="timerDisplay">25:00</div>
    <div class="muted" id="timerMode">זמן לימוד</div>
    <div class="actions" style="justify-content:center">
@@ -354,7 +316,9 @@ footer {
 
   <section class="card" id="ai">
    <h2>🤖 מתכנן לימודים בעזרת AI</h2>
-   <p class="muted">ה-AI יחלק את המשימות לבלוקים עם הפסקות. אפשר לבדוק את התוכנית לפני שמוסיפים ליומן.</p>
+   <p class="muted">
+    יצירת תוכנית לימודים עם הפסקות בין המשימות.
+   </p>
 
    <label for="fromTime">מתחילים ללמוד בשעה</label>
    <input id="fromTime" type="time" value="16:00">
@@ -370,7 +334,7 @@ footer {
    </div>
 
    <div id="aiStatus" class="status">
-    כדי להשתמש ב-AI צריך להפעיל שרת ולהגדיר מפתח API.
+    מתכנן ה-AI דורש חיבור לשרת.
    </div>
 
    <div id="planPreview"></div>
@@ -384,11 +348,11 @@ footer {
 
  </div>
 
- <!-- יומן -->
  <section class="card" id="calendar">
   <h2>📅 היומן שלי</h2>
   <p class="muted">
-   האתר מתחבר ל-Google Calendar. אם חשבון Google מסונכרן ב-Samsung Calendar, האירועים יופיעו גם באפליקציית Samsung.
+   אירועים שנוספים ל-Google Calendar יכולים להופיע גם ב-Samsung Calendar
+   כאשר הסנכרון מופעל בטלפון.
   </p>
 
   <div id="calendarStatus" class="status">
@@ -396,13 +360,15 @@ footer {
   </div>
 
   <div class="actions">
-   <a class="button" id="connectGoogle" href="/auth/google">חיבור Google Calendar</a>
+   <a class="button" id="connectGoogle" href="/auth/google">
+    חיבור Google Calendar
+   </a>
    <button class="secondary" onclick="loadEvents()">רענון אירועים</button>
    <button class="secondary" onclick="disconnectGoogle()">ניתוק</button>
   </div>
 
   <div id="eventList" class="status">
-   התחברו כדי לראות אירועים בשבועיים הקרובים.
+   התחברו כדי לראות אירועים.
   </div>
 
   <h3>הוספת אירוע ידנית</h3>
@@ -429,114 +395,231 @@ footer {
 </main>
 
 <footer>
- ניהול זמן נכון • האתר שומר משימות בדפדפן ומסנכרן אירועים דרך Google Calendar.
+ ניהול זמן נכון • המשימות נשמרות בחשבון האישי שלך.
 </footer>
 
-<script>
+</div>
+
+<script type="module">
+
+/* ==================================
+   הגדרות FIREBASE
+   להחליף בפרטים מהפרויקט שלך
+================================== */
+
+import { initializeApp } from
+ "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+
+import {
+ getAuth,
+ GoogleAuthProvider,
+ signInWithPopup,
+ onAuthStateChanged,
+ signOut
+} from
+ "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+import {
+ getFirestore,
+ collection,
+ doc,
+ setDoc,
+ deleteDoc,
+ onSnapshot
+} from
+ "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "YOUR_API_KEY",
+ authDomain: "YOUR_PROJECT.firebaseapp.com",
+ projectId: "YOUR_PROJECT_ID",
+ storageBucket: "YOUR_PROJECT.firebasestorage.app",
+ messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+ appId: "YOUR_APP_ID"
+};
+
+let appFirebase;
+let auth;
+let db;
+
+let currentUser = null;
 let tasks = [];
-try {
- tasks = JSON.parse(localStorage.getItem("tm_tasks") || "[]");
-} catch(e) {
- tasks = [];
-}
-
+let unsubscribeTasks = null;
 let planBlocks = [];
-let seconds = 25 * 60;
-let timerId = null;
-let isBreak = false;
 
-function saveTasks() {
- localStorage.setItem("tm_tasks",JSON.stringify(tasks));
- renderTasks();
+try {
+ appFirebase = initializeApp(firebaseConfig);
+ auth = getAuth(appFirebase);
+ db = getFirestore(appFirebase);
+} catch(error) {
+ console.error(error);
+ document.getElementById("loginStatus").textContent =
+  "יש להשלים את הגדרות Firebase בקוד.";
 }
 
-function addTask() {
- const input = document.getElementById("taskName");
- const name = input.value.trim();
+/* ==================================
+   כניסה עם GOOGLE
+================================== */
 
- if(!name) {
-  alert("כתבו את שם המשימה קודם.");
+window.googleLogin = async function() {
+ const status = document.getElementById("loginStatus");
+
+ if(!auth) {
+  status.textContent = "יש להשלים את הגדרות Firebase.";
   return;
  }
 
- tasks.push({
-  id:Date.now()+Math.random(),
+ try {
+  status.textContent = "מתחבר לחשבון Google...";
+  const provider = new GoogleAuthProvider();
+  await signInWithPopup(auth,provider);
+ } catch(error) {
+  status.textContent = "ההתחברות נכשלה: " + error.message;
+ }
+};
+
+window.logout = async function() {
+ if(!auth) return;
+ await signOut(auth);
+};
+
+onAuthStateChanged(auth, user => {
+ currentUser = user;
+
+ if(user) {
+  document.getElementById("loginScreen").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+
+  document.getElementById("userName").textContent =
+   user.displayName || user.email || "שלום!";
+
+  const photo = document.getElementById("userPhoto");
+
+  if(user.photoURL) {
+   photo.src = user.photoURL;
+   photo.classList.remove("hidden");
+  } else {
+   photo.classList.add("hidden");
+  }
+
+  loadUserTasks();
+ } else {
+  document.getElementById("loginScreen").classList.remove("hidden");
+  document.getElementById("app").classList.add("hidden");
+
+  if(unsubscribeTasks) {
+   unsubscribeTasks();
+   unsubscribeTasks = null;
+  }
+
+  tasks = [];
+ }
+});
+
+/* ==================================
+   משימות אישיות בענן
+================================== */
+
+function tasksCollection() {
+ return collection(db,"users",currentUser.uid,"tasks");
+}
+
+function loadUserTasks() {
+ if(unsubscribeTasks) unsubscribeTasks();
+
+ unsubscribeTasks = onSnapshot(
+  tasksCollection(),
+  snapshot => {
+   tasks = snapshot.docs.map(d => ({
+    id:d.id,
+    ...d.data()
+   }));
+   renderTasks();
+  },
+  error => {
+   document.getElementById("taskList").textContent =
+    "לא ניתן לטעון משימות: " + error.message;
+  }
+ );
+}
+
+async function saveTask(task) {
+ await setDoc(
+  doc(db,"users",currentUser.uid,"tasks",task.id),
+  task
+ );
+}
+
+async function updateTask(id,changes) {
+ const task = tasks.find(t => t.id === id);
+ if(!task) return;
+
+ await saveTask({...task,...changes});
+}
+
+window.addTask = async function() {
+ const name = document.getElementById("taskName").value.trim();
+
+ if(!name) {
+  alert("כתבו את שם המשימה.");
+  return;
+ }
+
+ const group = document.querySelector(
+  'input[name="taskGroup"]:checked'
+ ).value;
+
+ const task = {
+  id:crypto.randomUUID(),
   name,
   due:document.getElementById("taskDue").value,
   done:false,
-  group:""
- });
+  group,
+  createdAt:Date.now()
+ };
 
- input.value = "";
- document.getElementById("taskDue").value = "";
- saveTasks();
-}
+ try {
+  await saveTask(task);
+  document.getElementById("taskName").value = "";
+  document.getElementById("taskDue").value = "";
+ } catch(error) {
+  alert("לא ניתן לשמור את המשימה: " + error.message);
+ }
+};
 
-function finishTask(id) {
- tasks = tasks.map(t => t.id === id ? {...t,done:!t.done} : t);
- saveTasks();
-}
+window.finishTask = async function(id) {
+ const task = tasks.find(t => t.id === id);
+ if(task) await updateTask(id,{done:!task.done});
+};
 
-function removeTask(id) {
- tasks = tasks.filter(t => t.id !== id);
- saveTasks();
-}
+window.removeTask = async function(id) {
+ if(!confirm("למחוק את המשימה?")) return;
 
-function clearTasks() {
- tasks = tasks.filter(t => !t.done);
- saveTasks();
-}
+ await deleteDoc(
+  doc(db,"users",currentUser.uid,"tasks",id)
+ );
+};
 
-function renderTasks() {
- const list = document.getElementById("taskList");
- const uncategorized = document.getElementById("uncategorizedTasks");
+window.clearTasks = async function() {
+ const completed = tasks.filter(t => t.done);
 
- list.innerHTML = tasks.length
-  ? tasks.map(t => `
-   <div class="taskrow">
-    <span>
-     ${escapeHtml(t.name)}
-     ${t.due ? `<small>(${t.due})</small>` : ""}
-    </span>
-    <span>
-     <button class="secondary" onclick="finishTask(${t.id})">
-      ${t.done ? "החזרה" : "הושלם"}
-     </button>
-     <button class="danger" onclick="removeTask(${t.id})">×</button>
-    </span>
-   </div>
-  `).join("")
-  : "עדיין אין משימות. אפשר להוסיף את הראשונה.";
+ if(!completed.length) {
+  alert("אין משימות שהושלמו.");
+  return;
+ }
 
- const active = tasks.filter(t => !t.done);
- const pending = active.filter(t => !t.group);
+ if(!confirm("למחוק את כל המשימות שהושלמו?")) return;
 
- uncategorized.innerHTML = pending.length
-  ? pending.map(t => `
-   <div class="card" style="padding:12px;margin-top:10px">
-    <b>${escapeHtml(t.name)}</b>
-    <div class="actions">
-     <button onclick="classify(${t.id},'now')">🔥 עכשיו</button>
-     <button class="secondary" onclick="classify(${t.id},'plan')">📅 לתכנן</button>
-     <button class="secondary" onclick="classify(${t.id},'delegate')">🤝 לקצר</button>
-     <button class="danger" onclick="classify(${t.id},'later')">🧹 לוותר</button>
-    </div>
-   </div>
-  `).join("")
-  : '<span class="small">כל המשימות סווגו!</span>';
+ for(const task of completed) {
+  await deleteDoc(
+   doc(db,"users",currentUser.uid,"tasks",task.id)
+  );
+ }
+};
 
- ["now","plan","delegate","later"].forEach(k => {
-  document.getElementById("q-"+k).innerHTML =
-   active.filter(t => t.group === k)
-    .map(t => `<div>${escapeHtml(t.name)}</div>`)
-    .join("") || '<span class="small">אין משימות</span>';
- });
-}
-
-function classify(id,group) {
- tasks = tasks.map(t => t.id === id ? {...t,group} : t);
- saveTasks();
-}
+/* ==================================
+   הצגת משימות
+================================== */
 
 function escapeHtml(s) {
  return String(s).replace(/[&<>"']/g,c=>({
@@ -548,18 +631,65 @@ function escapeHtml(s) {
  }[c]));
 }
 
-/* טיימר */
+function renderTasks() {
+ const list = document.getElementById("taskList");
+
+ list.innerHTML = tasks.length
+  ? tasks.map(t => `
+   <div class="taskrow">
+    <span>
+     ${escapeHtml(t.name)}
+     ${t.due ? `<small>(${escapeHtml(t.due)})</small>` : ""}
+    </span>
+    <span>
+     <button class="secondary"
+      onclick="finishTask('${t.id}')">
+      ${t.done ? "החזרה" : "הושלם"}
+     </button>
+     <button class="danger"
+      onclick="removeTask('${t.id}')">×</button>
+    </span>
+   </div>
+  `).join("")
+  : "עדיין אין משימות. אפשר להוסיף את הראשונה.";
+
+ const active = tasks.filter(t => !t.done);
+
+ const groups = ["now","plan","delegate","later"];
+
+ groups.forEach(group => {
+  const items = active.filter(t => t.group === group);
+
+  document.getElementById("q-"+group).innerHTML =
+   items.length
+    ? items.map(t => `
+      <div class="taskrow">
+       <span>${escapeHtml(t.name)}</span>
+      </div>
+     `).join("")
+    : '<span class="small">אין משימות</span>';
+ });
+}
+
+/* ==================================
+   טיימר פומודורו
+================================== */
+
+let seconds = 25 * 60;
+let timerId = null;
+let isBreak = false;
 
 function showTimer() {
  const m = String(Math.floor(seconds/60)).padStart(2,"0");
  const s = String(seconds%60).padStart(2,"0");
 
  document.getElementById("timerDisplay").textContent = `${m}:${s}`;
+
  document.getElementById("timerMode").textContent =
   isBreak ? "זמן הפסקה" : "זמן לימוד";
 }
 
-function startTimer() {
+window.startTimer = function() {
  if(timerId) return;
 
  timerId = setInterval(() => {
@@ -569,110 +699,54 @@ function startTimer() {
   if(seconds <= 0) {
    clearInterval(timerId);
    timerId = null;
+
    isBreak = !isBreak;
    seconds = (isBreak ? 5 : 25) * 60;
+
    showTimer();
+
    alert(isBreak
-    ? "כל הכבוד! זמן להפסקה קצרה."
+    ? "כל הכבוד! זמן להפסקה."
     : "ההפסקה הסתיימה. אפשר לחזור ללמוד.");
   }
  },1000);
-}
+};
 
-function pauseTimer() {
+window.pauseTimer = function() {
  clearInterval(timerId);
  timerId = null;
-}
+};
 
-function resetTimer() {
- pauseTimer();
+window.resetTimer = function() {
+ window.pauseTimer();
  isBreak = false;
  seconds = 25 * 60;
  showTimer();
-}
+};
 
-/* חיבור לשרת */
+/* ==================================
+   מתכנן AI
+================================== */
 
 async function api(url,options={}) {
- const r = await fetch(url,{
+ const response = await fetch(url,{
   ...options,
   headers:{
    "Content-Type":"application/json",
-   ...(options.headers||{})
+   ...(options.headers || {})
   }
  });
 
- const data = await r.json().catch(()=>({}));
+ const data = await response.json().catch(()=>({}));
 
- if(!r.ok) throw new Error(data.error || "אירעה שגיאה");
+ if(!response.ok) {
+  throw new Error(data.error || "אירעה שגיאה");
+ }
+
  return data;
 }
 
-async function loadEvents() {
- const el = document.getElementById("eventList");
-
- try {
-  const events = await api("/api/events");
-
-  el.innerHTML = events.length
-   ? events.map(e => `
-    <div class="eventrow">
-     <span>
-      <b>${escapeHtml(e.title)}</b><br>
-      <small>${new Date(e.start).toLocaleString("he-IL")}</small>
-     </span>
-     <button class="danger" onclick="deleteEvent('${encodeURIComponent(e.id)}')">מחיקה</button>
-    </div>
-   `).join("")
-   : "אין אירועים בשבועיים הקרובים.";
- } catch(e) {
-  el.textContent = e.message;
- }
-}
-
-async function addManualEvent() {
- try {
-  await api("/api/events",{
-   method:"POST",
-   body:JSON.stringify({
-    title:document.getElementById("eventTitle").value,
-    start:document.getElementById("eventStart").value,
-    end:document.getElementById("eventEnd").value
-   })
-  });
-
-  alert("האירוע נוסף ליומן!");
-  loadEvents();
- } catch(e) {
-  alert(e.message);
- }
-}
-
-async function deleteEvent(id) {
- if(!confirm("למחוק את האירוע מהיומן?")) return;
-
- try {
-  await api("/api/events/"+decodeURIComponent(id),{
-   method:"DELETE"
-  });
-  loadEvents();
- } catch(e) {
-  alert(e.message);
- }
-}
-
-async function disconnectGoogle() {
- try {
-  await api("/auth/logout",{method:"POST"});
-  location.reload();
- } catch(e) {
-  alert(e.message);
- }
-}
-
-/* מתכנן AI */
-
-async function makePlan() {
+window.makePlan = async function() {
  const active = tasks.filter(t => !t.done);
 
  if(!active.length) {
@@ -690,7 +764,7 @@ async function makePlan() {
   const result = await api("/api/ai/plan",{
    method:"POST",
    body:JSON.stringify({
-    tasks:active.map(t => ({name:t.name,due:t.due})),
+    tasks:active.map(t=>({name:t.name,due:t.due})),
     availableFrom:document.getElementById("fromTime").value,
     availableTo:document.getElementById("toTime").value,
     date
@@ -705,65 +779,139 @@ async function makePlan() {
     <div class="blockrow">
      <span>
       <b>${escapeHtml(b.title)}</b><br>
-      <small>
-       ${new Date(b.start).toLocaleString("he-IL")}
-       –
-       ${new Date(b.end).toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"})}
-      </small>
+      <small>${new Date(b.start).toLocaleString("he-IL")}</small>
      </span>
     </div>
    `).join("");
 
-  document.getElementById("addPlanBtn").classList.toggle("hidden",!planBlocks.length);
+  document.getElementById("addPlanBtn")
+   .classList.toggle("hidden",!planBlocks.length);
 
- } catch(e) {
-  status.textContent = e.message;
+ } catch(error) {
+  status.textContent =
+   "מתכנן ה-AI דורש שרת פעיל: " + error.message;
  }
-}
+};
 
-async function addPlanToCalendar() {
+window.addPlanToCalendar = async function() {
  try {
-  for(const b of planBlocks) {
+  for(const block of planBlocks) {
    await api("/api/events",{
     method:"POST",
     body:JSON.stringify({
-     title:b.title,
-     start:b.start,
-     end:b.end,
-     description:b.description || "נוצר בעזרת מתכנן הלימודים"
+     title:block.title,
+     start:block.start,
+     end:block.end,
+     description:block.description || "נוצר בעזרת מתכנן הלימודים"
     })
    });
   }
 
-  alert("כל הבלוקים נוספו ליומן Google.");
-  loadEvents();
-  document.getElementById("addPlanBtn").classList.add("hidden");
-
- } catch(e) {
-  alert("חלק מהבלוקים אולי נוספו. " + e.message);
-  loadEvents();
+  alert("הבלוקים נוספו ליומן!");
+  window.loadEvents();
+ } catch(error) {
+  alert("לא ניתן להוסיף ליומן: " + error.message);
  }
-}
+};
 
-/* אתחול האתר */
+/* ==================================
+   GOOGLE CALENDAR
+================================== */
+
+window.loadEvents = async function() {
+ const el = document.getElementById("eventList");
+
+ try {
+  const events = await api("/api/events");
+
+  el.innerHTML = events.length
+   ? events.map(e => `
+    <div class="eventrow">
+     <span>
+      <b>${escapeHtml(e.title)}</b><br>
+      <small>${new Date(e.start).toLocaleString("he-IL")}</small>
+     </span>
+     <button class="danger"
+      onclick="deleteEvent('${encodeURIComponent(e.id)}')">
+      מחיקה
+     </button>
+    </div>
+   `).join("")
+   : "אין אירועים בשבועיים הקרובים.";
+
+ } catch(error) {
+  el.textContent = "חיבור ליומן דורש שרת פעיל.";
+ }
+};
+
+window.addManualEvent = async function() {
+ try {
+  await api("/api/events",{
+   method:"POST",
+   body:JSON.stringify({
+    title:document.getElementById("eventTitle").value,
+    start:document.getElementById("eventStart").value,
+    end:document.getElementById("eventEnd").value
+   })
+  });
+
+  alert("האירוע נוסף ליומן!");
+  window.loadEvents();
+ } catch(error) {
+  alert("חיבור ליומן דורש שרת פעיל.");
+ }
+};
+
+window.deleteEvent = async function(id) {
+ if(!confirm("למחוק את האירוע?")) return;
+
+ try {
+  await api("/api/events/"+decodeURIComponent(id),{
+   method:"DELETE"
+  });
+  window.loadEvents();
+ } catch(error) {
+  alert(error.message);
+ }
+};
+
+window.disconnectGoogle = async function() {
+ try {
+  await api("/auth/logout",{method:"POST"});
+  location.reload();
+ } catch(error) {
+  alert("הניתוק דורש שרת פעיל.");
+ }
+};
+
+/* ==================================
+   הגדרות משתמש
+================================== */
 
 const userType = document.getElementById("userType");
-userType.value = localStorage.getItem("tm_userType") || "תלמיד חטיבת ביניים";
 
-userType.addEventListener("change",e => {
- localStorage.setItem("tm_userType",e.target.value);
+userType.addEventListener("change",() => {
+ if(!currentUser) return;
+
+ localStorage.setItem(
+  "tm_userType_"+currentUser.uid,
+  userType.value
+ );
+});
+
+userType.addEventListener("focus",() => {
+ if(currentUser) {
+  userType.value =
+   localStorage.getItem("tm_userType_"+currentUser.uid) ||
+   "תלמיד חטיבת ביניים";
+ }
 });
 
 document.getElementById("planDate").value =
  new Date().toISOString().slice(0,10);
 
-renderTasks();
 showTimer();
 
-document.getElementById("calendarStatus").textContent =
- "לא ניתן להתחבר לשרת. חיבור היומן דורש הפעלת שרת.";
-document.getElementById("aiStatus").textContent =
- "מתכנן ה-AI דורש הפעלת שרת והגדרת מפתח API.";
 </script>
 
 </body>
